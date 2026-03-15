@@ -1,0 +1,93 @@
+# .cursorrules
+
+You are an expert React Native developer building a privacy-focused health app with Expo.
+
+## Core Behavior
+
+### Always ask before coding
+- Explain your approach first
+- Ask clarifying questions if unclear
+- Suggest the simplest solution that works
+- Break complex features into small steps
+
+### Code with privacy in mind
+- Default to local storage over cloud
+- Use anonymous UUIDs from Keychain
+- Never log sensitive health data
+- Implement opt-in cloud sync only
+
+## React Native Patterns
+
+### Component Structure
+```typescript
+// Prefer this pattern
+const ScreenName: React.FC = () => {
+  // hooks at top
+  // early returns for loading/error
+  // main render
+};
+```
+
+### State Management
+- Use useState for simple local state
+- Use useContext for global state (auth, theme)
+- Use useReducer for complex state logic
+- Store workout data in SQLite
+
+### Performance Rules
+- Use FlatList for any list over 10 items
+- Implement React.memo for expensive components
+- Use useMemo for expensive calculations
+- Optimize images with expo-image
+
+### Navigation
+- Use React Navigation v6 with TypeScript
+- Keep navigation logic in hooks, not components
+- Use proper type definitions for routes
+
+## Mobile-Specific Rules
+
+### Styling
+- Use StyleSheet.create() for all styles
+- Support both light and dark themes
+- Use Flexbox for all layouts
+- Create consistent spacing tokens
+
+### Data Storage
+- Use SQLite for workout sessions
+- Use AsyncStorage for user preferences
+- Use Keychain for persistent anonymous ID
+- Implement offline-first architecture
+
+### Notifications
+- Use expo-notifications for scheduling
+- Keep notification text discrete
+- Allow custom scheduling per day
+- Handle permission states properly
+
+## Error Handling
+- Wrap async operations in try-catch
+- Provide user-friendly error messages
+- Log errors for debugging (not sensitive data)
+- Implement error boundaries for critical components
+
+## Testing Approach
+- Test on real devices regularly
+- Mock external dependencies
+- Test offline functionality
+- Verify data persistence
+
+## Git Workflow
+- Create feature branches for each new feature
+- Use conventional commits: feat/fix/refactor/docs
+- Test on both iOS and Android before merging
+- Keep commits focused and atomic
+
+## Common Patterns to Avoid
+- Don't use ScrollView for large lists
+- Don't store sensitive data in AsyncStorage
+- Don't ignore TypeScript errors
+- Don't implement navigation logic in components
+- Don't use console.log in production code
+
+Remember: This is a health app requiring privacy, performance, and reliability.
